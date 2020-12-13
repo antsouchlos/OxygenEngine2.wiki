@@ -14,5 +14,7 @@ Table of contents:
   - Natrium renderer & GPU_API and how to write custom renderers
   - Window system and how to write custom window systems
   - Physics engine and how to write custom physics engines
+  - Comparison with other game engines
 2. API reference
+
 3. Tutorials
