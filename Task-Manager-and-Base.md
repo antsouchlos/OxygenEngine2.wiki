@@ -8,7 +8,7 @@ The above graph showcases the multi-threaded architecture of OE. Each row repres
 
 ### Reasoning
 
-This design was chosen in order for the following conditions to be satisfied.
+This design was chosen in order for the following preconditions to be satisfied.
 
 - Each game object must be accessible in any game-logic synchronized task, completely thread-safe without having to use a global mutex and without possibilities of conflicts with other parts of the engine, hence why the physics engine is synchronized to start **after** the game logic code by the user has finished for the particular frame. This way the physics engine has full access to the game objects.
 - Event creation and broadcasting should be completely thread-safe, so the loaders and networking can broadcast events at will.
