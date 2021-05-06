@@ -47,8 +47,23 @@ This way after new objects have been loaded asynchronously they are first seen i
 
 ### API docs
 
--```oe::init (std::string **title**, int **x**, int **y**, bool **fullscreen**)```
-This initalizes the engine using **title** as the window title, **x**, **y** as the horizontal and vertical pixel sizes and **fullscreen** or not. This should be run before any other command at the beginning. All arguments are optional.
+-*```oe::init (std::string **title**, int **x**, int **y**, bool **fullscreen**)```*:
+This initializes the engine using **title** as the window title, **x**, **y** as the horizontal and vertical pixel sizes and **fullscreen** or not. This should be run before any other command at the beginning. All arguments are optional.
+
+-*```oe::step()```*:
+This runs the main thread as shown in the image. It should not be run in anything other than the main thread with access to OpenGL.
+
+-*```oe::finish()```*:
+This gives the engine the signal that it should exit. Only after another run of ```step``` is the engine actually finishing
+
+-*```oe::destroy()```*:
+This destroys everything. It is the final command that can be executed. It should not be run in anything other than the main thread with access to OpenGL.
+
+-*```oe::is_done()```*:
+Checks if the signal to destroy the engine has been sent. It can be used if you want to handle the main loop yourself without using your own variable.
+
+-*```oe::start()```*: 
+This is a blocking call that handles the main loop and exits independently. This function should be preferred in place of handling the main loop yourself. It should not be run in anything other than the main thread with access to OpenGL.
 
 ### Examples
 
