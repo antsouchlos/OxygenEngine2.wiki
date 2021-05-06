@@ -24,7 +24,7 @@ This design was chosen in order for the following preconditions to be satisfied.
 
 ### Caveats
 
-- No object can be added from asynchronized threads, unless special care is taken. (such as in the case of the CSL interpreter)
+- No object can be added or removed from asynchronized threads, unless special care is taken. (such as in the case of the CSL interpreter)
 - At the end of a frame, the renderer copies the final game objects into its own containers and in the next frame renders them while game logic and physics process the next frame. This has the following implications:
 
 1. Only the main thread can be potentially used at 100% core utilization
