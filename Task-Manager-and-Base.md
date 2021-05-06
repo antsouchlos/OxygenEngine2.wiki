@@ -47,7 +47,7 @@ This way after new objects have been loaded asynchronously they are first seen i
 
 ### API docs
 
--*```oe::init (std::string **title**, int **x**, int **y**, bool **fullscreen**)```*:
+-*```oe::init (std::string title, int x, int y, bool fullscreen)```*:
 This initializes the engine using **title** as the window title, **x**, **y** as the horizontal and vertical pixel sizes and **fullscreen** or not. This should be run before any other command at the beginning. All arguments are optional.
 
 -*```oe::step()```*:
