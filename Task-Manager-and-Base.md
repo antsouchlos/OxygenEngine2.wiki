@@ -1,5 +1,12 @@
 ## Task manager and Base
 
+Table of contents:
+1. Reasoning
+2. Caveats
+3. Details
+4. API docs
+5. Examples
+
 First of all, a picture is worth a thousand words:
 
 ![Oxygen Engine Task Management](https://github.com/antsouchlos/OxygenEngine2/blob/master/docs/images/game_engine_graph.png)
@@ -38,7 +45,10 @@ After a frame has been processed by game logic and physics the following things 
 
 This way after new objects have been loaded asynchronously they are first seen in the event handler and THEN the game logic and everything else. Everything is **sane** and predictable this way.
 
+### API docs
 
+-```oe::init (std::string **title**, int **x**, int **y**, bool **fullscreen**)```
+This initalizes the engine using **title** as the window title, **x**, **y** as the horizontal and vertical pixel sizes and **fullscreen** or not. This should be run before any other command at the beginning. All arguments are optional.
 
-
+### Examples
 
