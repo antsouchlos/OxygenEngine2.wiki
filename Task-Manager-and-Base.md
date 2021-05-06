@@ -22,6 +22,7 @@ This design was chosen in order for the following preconditions to be satisfied.
 
 1. Only the main thread can be potentially used at 100% core utilization
 2. Event handling functions should be as light as possible, it is preferred to just add tasks to be executed in the next frame rather than do heavier calculations inside those functions, since they hold back the next frame.
+3. There is a one-frame-delay between the handling and the presentation of objects on screen. This latency *might* be visible with very low fps (although i have not specifically tested for this).
 
 ### Details
 
