@@ -15,18 +15,27 @@ This design was chosen in order for the following conditions to be satisfied.
 - The renderer can run independently of the physics and game logic with its own copy of the game objects. The networking manager and interpreters run completely asynchronously to everything else, so loading files should be asynchronous.
 - Each frame should be completely predictable and easy-to-deconstruct from start to finish. First *events* from the previous frame are handled, then *game logic* runs, then *physics engine* and finally *renderer* and **always** in this specific order are executed.
 
-Some caveats are:
+### Caveats
 
 - No object can be added from asynchronized threads, unless special care is taken. (such as in the case of the CSL interpreter)
 - At the end of a frame, the renderer copies the final game objects into its own containers and in the next frame renders them while game logic and physics process the next frame. This has the following implications:
 
-1. No 
+1. Only the main thread can be potentially used at 100% core utilization
+2. Event handling functions should be as light as possible, it is preferred to just add tasks to be executed in the next frame rather than do heavier calculations inside those functions, since they hold back the next frame.
 
-###
+### Details
 
 Most things are pretty self-explanatory and looking at the code, they are pretty straightforward to understand, however there are a few things that need to be mentioned and some places require more explanation.
 
-1. The 
+#### Run events, csl-engine and RENDERER->updateData() and synchronization
+
+After a frame has been processed by game logic and physics the following things happen in this order.
+
+1. Renderer copies game data to itself
+2. World and  game objects are updated (from finished loaders)
+3. Events are handled.
+
+This way after new objects have been loaded asynchronously they are first seen in the event handler and THEN the game logic and everything else. Everything is **sane** and predictable this way.
 
 
 
