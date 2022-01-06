@@ -1,5 +1,94 @@
 # Conventions
 ## Code Style
+
+Only the most important aspects of code style are touched upon here. For more specific options, see the `.clang-format` file in the repo root directory.
+
+See [this issue](https://github.com/antsouchlos/OxygenEngine2/issues/4)
+
+### Curly Brackets
+
+Curly brackets should always be on the same line.
+
+### Indentation
+
+Use tabs, not spaces. One indentation level is 4 spaces.
+
+### Statement Alignment
+
+Multiple assignments one after the other should be aligned, same goes for
+function arguments and template parameters that don't fit on one line.
+
+### Column Limit
+
+The column limit is set to 128.
+
+### Namespaces
+
+The closing curly bracket of a namespace should always be followed by a comment signifying which namespace it belongs to.
+Everything inside a namespace should be indented one level (4 spaces).
+Where it makes sense, use compact namespaces.
+
+### Other
+
+`else`-blocks of if-statements should always start on the next line.
+
+### Example
+```c++
+namespace oe { namespace detail {
+
+
+    void do_smth(int first_arg, int second_arg,
+                 int third_arg, int fourth_arg,
+                 int fifth_arg, int sixth_atrg) {
+
+        int a                = 0;
+        int this_is_some_var = 3;
+        char some_name       = 'c';
+    }
+
+    template<typename arg_t, typename first_t, typename rest_t,
+             class = typename std::enable_if<std::is_base_of<argt_t, some_type>>::type>
+    void do_smth2() {
+        // ...
+    }
+    
+    class some_class {
+    public:
+        some_class(int i) {
+            init(i);
+    
+            if (i < 10) {
+                // ...
+            }
+            else if (i > 20) {
+                // ...
+            }
+            else {
+                // ...
+            }
+        }
+    private:
+        void init(int i) {
+            switch (i) {
+                case 0:
+                    // ...
+                case 1:
+                    // ...
+                default:
+                    // ...
+            }
+        
+            while (i > 0) {
+                // ...
+                --i;
+            }
+        }
+    };
+
+
+}} // namespace oe::detail
+```
+
 ## Identifier Naming Convention
 
 See [this issue](https://github.com/antsouchlos/OxygenEngine2/issues/3)
@@ -37,24 +126,24 @@ Namespace names should be written in `snake_case`.
 namespace oe {
 
 
-void do_smth() {
-    // ...
-}
-
-template<typename arg_t>
-class some_class {
-public:
-    void some_action() {
+    void do_smth() {
         // ...
     }
 
-    template<int t_value>
-    void some_function() {
-        // ...
+    template<typename arg_t>
+    class some_class {
+    public:
+        void some_action() {
+            // ...
+        }
+
+        template<int t_value>
+        void some_function() {
+            // ...
+        }
+    private:
+        int member_;
     }
-private:
-    int member_;
-}
 
 
 } // namespace oe
