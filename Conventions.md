@@ -69,18 +69,8 @@ namespace oe { namespace detail {
         }
     private:
         void init(int i) {
-            switch (i) {
-                case 0:
-                    // ...
-                case 1:
-                    // ...
-                default:
-                    // ...
-            }
-        
             while (i > 0) {
                 // ...
-                --i;
             }
         }
     };
