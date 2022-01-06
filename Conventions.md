@@ -1,9 +1,17 @@
 # Conventions
 ## Code Style
 
+See [this issue](https://github.com/antsouchlos/OxygenEngine2/issues/4)
+
 Only the most important aspects of code style are touched upon here. For more specific options, see the `.clang-format` file in the repo root directory.
 
-See [this issue](https://github.com/antsouchlos/OxygenEngine2/issues/4)
+`clang-format` can be invoked (after installation of course), by running
+
+```shell
+clang-format -i <filename>
+```
+
+This will automatically choose the `.clang-format` file in the root directory as the configuration file. But be careful, as this will format the file in-place and **replace the file contents** with a formatted version. Alternatively, the IDE can be configured to run this command on a certain key combination.
 
 ### Curly Brackets
 
