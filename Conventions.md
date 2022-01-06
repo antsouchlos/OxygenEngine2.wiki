@@ -1,11 +1,64 @@
 # Conventions
-## Code style
+## Code Style
 ## Identifier Naming Convention
 
 See [this issue](https://github.com/antsouchlos/OxygenEngine2/issues/3)
 
 ### General
 
+No function or class name should ever be prefixed with e.g. `oe_`, `csl_`, etc. Instead simply use namespaces. And never ever start
+any identifier with an underscore.
+
+### Functions
+
+Function names should be written in `snake_case`. This applies to both **free** and **member functions**.
+
+### Classes
+
+All class names should be written in `snake_case`.
+
+#### Member variables
+
+Member variables should be suffixed with an underscore to signify they are class members, not local variables.
+
+### Template Parameters
+
+There is no distinction between class and function template parameters.
+
+All template parameter names should be written in `snake_case`. Type template parameters should be suffixed with `_t`, non-type template parameters should be prefixed with `t_`:
+
+### Namespaces
+
+Namespace names should be written in `snake_case`.
+
+### Example
+
+```c++
+namespace oe {
+
+
+void do_smth() {
+    // ...
+}
+
+template<typename arg_t>
+class some_class {
+public:
+    void some_action() {
+        // ...
+    }
+
+    template<int t_value>
+    void some_function() {
+        // ...
+    }
+private:
+    int member_;
+}
+
+
+} // namespace oe
+```
 
 ## Branch naming and version control
 
