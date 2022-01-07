@@ -66,9 +66,9 @@
 - [ ] Optimize the parser
 - [ ] Find more TODOs :P
 
-## Physics Engine
+### Physics Engine
 
-### Notes
+#### Notes
 
 First, subclass ```OE_PhysicsEngineBase``` found in ```OE_DummyClasses.h``` and implement the virtual functions. You will have access to all objects through the API if you wish, which is in ```OE_API.h```. (You can include that in your .cpp files.). To get and idea how you can do it you can take a look at ```Renderer/NRE_RenderData.cpp```.
 
@@ -79,3 +79,13 @@ I highly recommend that after collision detection is finished you go with rigid 
 You are fully in charge of the whole physics and movement API and the way physics properties are stored in the .csl files and/or imported from blender. The only things that are important to work as is for the renderer are the ```OE_Object::GetModelMatrix()``` and ```OE_Object::GetViewMatrix()``` methods, since they are used to upload updated object and camera positions to the GPU.
 
 To test the physics engine you can now reliably export from blender and import directly into .csl in the engine.
+
+### Other
+
+- [ ] Unit tests
+- [ ] Continuous Integration
+- [ ] Make source code code-style conformant
+- [ ] Make source code identifier convention conformant
+- [ ] Directory restructuring
+- [ ] Download glm automatically with meson
+- [ ] Beautify `README.md`
