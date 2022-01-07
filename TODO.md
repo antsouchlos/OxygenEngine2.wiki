@@ -91,3 +91,4 @@ To test the physics engine you can now reliably export from blender and import d
 - [ ] Directory restructuring
 - [ ] Download glm automatically with meson
 - [ ] Beautify `README.md`
+- [ ] Automtic documentation generation for the public API using `Doxygen` or `Sphinx`
