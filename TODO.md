@@ -70,7 +70,9 @@
 
 #### Notes
 
-First, subclass ```OE_PhysicsEngineBase``` found in ```OE_DummyClasses.h``` and implement the virtual functions. You will have access to all objects through the API if you wish, which is in ```OE_API.h```. (You can include that in your .cpp files.). To get and idea how you can do it you can take a look at ```Renderer/NRE_RenderData.cpp```.
+philsegeler:
+
+"First, subclass ```OE_PhysicsEngineBase``` found in ```OE_DummyClasses.h``` and implement the virtual functions. You will have access to all objects through the API if you wish, which is in ```OE_API.h```. (You can include that in your .cpp files.). To get and idea how you can do it you can take a look at ```Renderer/NRE_RenderData.cpp```.
 
 The physics engine is supposed to handle ALL and i really mean ALL movements of the engine itself. That also includes (apart from collision detection and regular physics updates) things like child objects following their parents, updating of animations, camera following algorithms and anything that is not supposed to be calculated by the user manually. The renderer only uses existing object and position data.
 
@@ -78,7 +80,7 @@ I highly recommend that after collision detection is finished you go with rigid 
 
 You are fully in charge of the whole physics and movement API and the way physics properties are stored in the .csl files and/or imported from blender. The only things that are important to work as is for the renderer are the ```OE_Object::GetModelMatrix()``` and ```OE_Object::GetViewMatrix()``` methods, since they are used to upload updated object and camera positions to the GPU.
 
-To test the physics engine you can now reliably export from blender and import directly into .csl in the engine.
+To test the physics engine you can now reliably export from blender and import directly into .csl in the engine."
 
 ### Other
 
