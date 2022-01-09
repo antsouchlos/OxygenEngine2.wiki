@@ -90,6 +90,6 @@ To test the physics engine you can now reliably export from blender and import d
 - [ ] Make source code identifier convention conformant
 - [ ] Directory restructuring
 - [ ] Download glm automatically with meson
-- [ ] Beautify `README.md`
+- [x] Beautify `README.md`
 - [ ] Automtic documentation generation for the public API using `Doxygen` or `Sphinx`
 - [ ] SOlve all dependencies automatically with `meson`: No external installation of libraries should be required for the CICD pipelines
