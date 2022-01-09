@@ -84,8 +84,8 @@ To test the physics engine you can now reliably export from blender and import d
 
 ### Other
 
-- [ ] Unit tests
-- [ ] Continuous Integration
+- [x] Add unit test framework
+- [x] Continuous Integration
 - [ ] Make source code code-style conformant
 - [ ] Make source code identifier convention conformant
 - [ ] Directory restructuring
