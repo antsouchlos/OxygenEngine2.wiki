@@ -101,7 +101,7 @@ Function names should be written in `snake_case`. This applies to both **free** 
 
 ## Classes
 
-All class names should be written in `snake_case`.
+All class names should be written in `snake_case`, with a `_t` suffix.
 
 ### Member variables
 
@@ -109,9 +109,7 @@ Member variables should be suffixed with an underscore to signify they are class
 
 ## Template Parameters
 
-There is no distinction between class and function template parameters.
-
-All template parameter names should be written in `snake_case`. Type template parameters should be suffixed with `_t`, non-type template parameters should be prefixed with `t_`:
+All template parameter names should be written in `CamelCase` and should be suffixed with `_` if they are class template arguments.
 
 ## Namespaces
 
@@ -127,14 +125,14 @@ namespace oe {
         // ...
     }
 
-    template<typename arg_t>
-    class some_class {
+    template<typename Arg_>
+    class some_class_t {
     public:
         void some_action() {
             // ...
         }
 
-        template<int t_value>
+        template<int Value>
         void some_function() {
             // ...
         }
