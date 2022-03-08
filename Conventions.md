@@ -1,5 +1,4 @@
-# Conventions
-## Code Style
+# Code Style
 
 See [this issue](https://github.com/antsouchlos/OxygenEngine2/issues/4)
 
@@ -13,34 +12,34 @@ clang-format -i <filename>
 
 This will automatically choose the `.clang-format` file in the root directory as the configuration file. But be careful, as this will format the file in-place and **replace the file contents** with a formatted version. Alternatively, the IDE can be configured to run this command on a certain key combination.
 
-### Curly Brackets
+## Curly Brackets
 
 Curly brackets should always be on the same line.
 
-### Indentation
+## Indentation
 
 Use tabs, not spaces. One indentation level is 4 spaces.
 
-### Statement Alignment
+## Statement Alignment
 
 Multiple assignments one after the other should be aligned, same goes for
 function arguments and template parameters that don't fit on one line.
 
-### Column Limit
+## Column Limit
 
 The column limit is set to 128.
 
-### Namespaces
+## Namespaces
 
 The closing curly bracket of a namespace should always be followed by a comment signifying which namespace it belongs to.
 Everything inside a namespace should be indented one level (4 spaces).
 Where it makes sense, use compact namespaces.
 
-### Other
+## Other
 
 `else`-blocks of if-statements should always start on the next line.
 
-### Example
+## Example
 ```c++
 namespace oe { namespace detail {
 
@@ -87,38 +86,38 @@ namespace oe { namespace detail {
 }} // namespace oe::detail
 ```
 
-## Identifier Naming Convention
+# Identifier Naming Convention
 
 See [this issue](https://github.com/antsouchlos/OxygenEngine2/issues/3)
 
-### General
+## General
 
 No function or class name should ever be prefixed with e.g. `oe_`, `csl_`, etc. Instead simply use namespaces. And never ever start
 any identifier with an underscore.
 
-### Functions
+## Functions
 
 Function names should be written in `snake_case`. This applies to both **free** and **member functions**.
 
-### Classes
+## Classes
 
 All class names should be written in `snake_case`.
 
-#### Member variables
+### Member variables
 
 Member variables should be suffixed with an underscore to signify they are class members, not local variables.
 
-### Template Parameters
+## Template Parameters
 
 There is no distinction between class and function template parameters.
 
 All template parameter names should be written in `snake_case`. Type template parameters should be suffixed with `_t`, non-type template parameters should be prefixed with `t_`:
 
-### Namespaces
+## Namespaces
 
 Namespace names should be written in `snake_case`.
 
-### Example
+## Example
 
 ```c++
 namespace oe {
@@ -147,11 +146,11 @@ namespace oe {
 } // namespace oe
 ```
 
-## Branch naming and version control
+# Branch naming and version control
 
 See [this issue](https://github.com/antsouchlos/OxygenEngine2/issues/5)
 
-### Branch naming
+## Branch naming
 
 New branches should be named according to the following pattern:
 
@@ -162,7 +161,7 @@ tidy/*    - Tidying up (Code style, naming conventions, ...)
 hotfix/*  - Introducing quick fixes for bugs
 ```
 
-### Version control
+## Version control
 
 The workflow should always be the following:
 
