@@ -46,20 +46,20 @@ namespace oe { namespace detail {
 
     void do_smth(int first_arg, int second_arg,
                  int third_arg, int fourth_arg,
-                 int fifth_arg, int sixth_atrg) {
+                 int fifth_arg, int sixth_arg) {
 
         int a                = 0;
         int this_is_some_var = 3;
         char some_name       = 'c';
     }
 
-    template<typename arg_t, typename first_t, typename rest_t,
-             class = typename std::enable_if<std::is_base_of<argt_t, some_type>>::type>
+    template<typename Arg, typename First, typename Rest,
+             class = typename std::enable_if<std::is_base_of<Arg, some_type>>::type>
     void do_smth2() {
         // ...
     }
     
-    class some_class {
+    class some_class_t {
     public:
         some_class(int i) {
             init(i);
